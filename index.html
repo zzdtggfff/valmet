@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=5" />
+  <link rel="stylesheet" href="css/style.css?v=6" />
 </head>
 <body>
 
@@ -23,15 +23,21 @@
 
   <!-- Шапка -->
   <header class="site-header fade-up" style="--d:.05s">
-    <a class="logo" href="#" aria-label="Valmet — на главную">
+    <a class="logo" href="#" data-i18n-aria="logoAria">
       <span class="logo-mark">
         <img src="logo.png" alt="" width="42" height="42" />
       </span>
       <span class="logo-text">Valmet</span>
     </a>
-    <div class="header-status">
-      <span class="live-dot" aria-hidden="true"></span>
-      <span class="header-status-text">Курсы валют и криптовалют</span>
+    <div class="header-right">
+      <div class="header-status">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span class="header-status-text" data-i18n="headerStatus">Курсы валют и криптовалют</span>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Язык / Language">
+        <button type="button" class="lang-btn" data-lang="ru" aria-pressed="true">RU</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      </div>
     </div>
   </header>
 
@@ -39,8 +45,8 @@
 
     <!-- Герой -->
     <section class="hero fade-up" style="--d:.15s">
-      <h1 class="hero-title">Конвертер <span class="grad">валют</span></h1>
-      <p class="hero-sub">Мгновенный пересчёт сумм с учётом копеек и центов — 30+ валют мира и криптовалюты: биткоин, эфириум, Tether и другие.</p>
+      <h1 class="hero-title" data-i18n-html="heroTitle">Конвертер <span class="grad">валют</span></h1>
+      <p class="hero-sub" data-i18n="heroSub">Мгновенный пересчёт сумм с учётом копеек и центов — 30+ валют мира и криптовалюты: биткоин, эфириум, Tether и другие.</p>
     </section>
 
     <!-- Карточка конвертера -->
@@ -50,9 +56,9 @@
 
         <!-- Блок: отдаёте -->
         <div class="block block-from">
-          <div class="block-label">Сумма</div>
+          <div class="block-label" data-i18n="amount">Сумма</div>
           <div class="amount-row">
-            <input id="amount" class="amount-input" type="text" inputmode="decimal" placeholder="0,00" autocomplete="off" spellcheck="false" aria-label="Сумма" />
+            <input id="amount" class="amount-input" type="text" inputmode="decimal" placeholder="0,00" autocomplete="off" spellcheck="false" data-i18n-aria="amount" data-i18n-ph="amountPh" />
             <span class="amount-symbol" id="fromSymbol">$</span>
           </div>
           <div class="selector">
@@ -72,18 +78,18 @@
                   <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
                   <path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
                 </svg>
-                <input id="fromSearch" type="text" placeholder="Поиск валюты или криптовалюты…" autocomplete="off" />
+                <input id="fromSearch" type="text" data-i18n-ph="searchPlaceholder" placeholder="Поиск валюты или криптовалюты…" autocomplete="off" />
               </div>
               <div class="dropdown-chips" id="fromChips"></div>
               <div class="dropdown-list" id="fromList"></div>
             </div>
           </div>
-          <p class="block-hint">Дробная часть через запятую или точку — например <b>8,50</b></p>
+          <p class="block-hint" data-i18n-html="hintFrom">Дробная часть через запятую или точку — например <b>8,50</b></p>
         </div>
 
         <!-- Кнопка обмена -->
         <div class="swap-wrap">
-          <button class="swap-btn" id="swapBtn" type="button" aria-label="Поменять валюты местами" title="Поменять местами">
+          <button class="swap-btn" id="swapBtn" type="button" data-i18n-aria="swapAria" data-i18n-title="swapTitle">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M7 4l-4 4 4 4M3 8h14M17 20l4-4-4-4M21 16H7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
@@ -92,7 +98,7 @@
 
         <!-- Блок: получаете -->
         <div class="block block-to">
-          <div class="block-label">Результат</div>
+          <div class="block-label" data-i18n="result">Результат</div>
           <div class="result-row">
             <span class="result-num skeleton" id="result">0,00</span>
             <span class="amount-symbol" id="toSymbol">€</span>
@@ -115,20 +121,20 @@
                   <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
                   <path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
                 </svg>
-                <input id="toSearch" type="text" placeholder="Поиск валюты или криптовалюты…" autocomplete="off" />
+                <input id="toSearch" type="text" data-i18n-ph="searchPlaceholder" placeholder="Поиск валюты или криптовалюты…" autocomplete="off" />
               </div>
               <div class="dropdown-chips" id="toChips"></div>
               <div class="dropdown-list" id="toList"></div>
             </div>
           </div>
-          <p class="block-hint">Пересчёт с копейками и центами · Криптовалюты — вверху списка</p>
+          <p class="block-hint" data-i18n-html="hintTo">Пересчёт с копейками и центами · Криптовалюты — вверху списка</p>
         </div>
 
       </div>
 
       <!-- Курс -->
       <div class="rate-line-wrap">
-        <button class="rate-line" id="rateLine" type="button" title="Нажмите, чтобы перевернуть курс">
+        <button class="rate-line" id="rateLine" type="button" data-i18n-title="rateLineTitle">
           <span id="rateText">1 USD = 0,92 EUR</span>
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M4 4v6h6M20 20v-6h-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -139,14 +145,14 @@
 
       <!-- Популярные курсы -->
       <div class="rates-head">
-        <span>Популярные курсы</span>
+        <span data-i18n="popularRates">Популярные курсы</span>
         <span class="rates-head-base" id="ratesHeadBase">к USD</span>
       </div>
       <div class="rates-strip" id="ratesStrip"></div>
 
       <!-- Криптовалюты -->
       <div class="rates-head rates-head-crypto" id="cryptoHead" hidden>
-        <span>Криптовалюты</span>
+        <span data-i18n="cryptoTitle">Криптовалюты</span>
         <span class="rates-head-base" id="cryptoHeadBase">к USD</span>
       </div>
       <div class="rates-strip" id="cryptoStrip"></div>
@@ -154,7 +160,7 @@
       <!-- Статус обновления -->
       <div class="update-info" id="updateInfo">
         <span class="live-dot small" aria-hidden="true"></span>
-        <span id="updateText">Загружаем курсы…</span>
+        <span id="updateText" data-i18n="loading">Загружаем курсы…</span>
       </div>
 
     </section>
@@ -165,16 +171,16 @@
         <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
         <path d="M12 7v6M12 16.5v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
       </svg>
-      <span>Не удалось получить курсы валют. Проверьте подключение к интернету.</span>
-      <button id="retryBtn" type="button">Повторить</button>
+      <span data-i18n="errorMsg">Не удалось получить курсы валют. Проверьте подключение к интернету.</span>
+      <button id="retryBtn" type="button" data-i18n="retry">Повторить</button>
     </div>
 
   </main>
 
   <footer class="site-footer fade-up" style="--d:.5s">
-    <span>© 2026 Valmet · Конвертер валют</span>
+    <span data-i18n="footer">© 2026 Valmet · Конвертер валют</span>
   </footer>
 
-  <script src="js/app.js?v=5"></script>
+  <script src="js/app.js?v=6"></script>
 </body>
 </html>

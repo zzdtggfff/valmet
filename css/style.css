@@ -141,7 +141,41 @@ button { font-family: inherit; cursor: pointer; color: inherit; background: none
   letter-spacing: 0.02em;
 }
 
+.header-right { display: flex; align-items: center; gap: 14px; }
+
 .header-status { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 0.82rem; font-weight: 500; }
+
+/* ---------- Переключатель языка ---------- */
+.lang-switch {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  transition: border-color 0.3s ease;
+}
+.lang-switch:focus-within { border-color: rgba(129, 140, 248, 0.5); }
+
+.lang-btn {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  transition: color 0.25s ease, background 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+}
+.lang-btn:hover { color: var(--text); }
+.lang-btn.active {
+  color: #0b0b16;
+  background: var(--grad);
+  background-size: 180% 180%;
+  box-shadow: 0 4px 14px -4px rgba(129, 140, 248, 0.6);
+  animation: gradShift 5s ease-in-out infinite alternate;
+}
+.lang-btn:active { transform: scale(0.94); }
 
 .live-dot {
   width: 9px; height: 9px;
@@ -692,6 +726,7 @@ button { font-family: inherit; cursor: pointer; color: inherit; background: none
   .converter-card { padding: 20px 16px 18px; }
   .main { padding: 36px 16px 16px; }
   .header-status-text { display: none; }
+  .header-right { gap: 10px; }
   .dropdown { min-width: 240px; }
 }
 
