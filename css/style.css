@@ -120,16 +120,16 @@ button { font-family: inherit; cursor: pointer; color: inherit; background: none
   background-size: 180% 180%;
   display: grid;
   place-items: center;
+  overflow: hidden; /* обрезаем картинку по скруглённым углам квадратика */
   box-shadow: 0 8px 26px -6px rgba(129, 140, 248, 0.55);
   transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease;
   animation: gradShift 6s ease-in-out infinite alternate;
 }
 .logo-mark svg { width: 22px; height: 22px; }
 .logo-mark img {
-  width: 22px;
-  height: 22px;
-  object-fit: contain;
-  border-radius: 6px;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   display: block;
 }
 .logo:hover .logo-mark { transform: rotate(-8deg) scale(1.08); box-shadow: 0 10px 30px -4px rgba(34, 211, 238, 0.6); }
