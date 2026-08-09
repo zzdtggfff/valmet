@@ -125,6 +125,13 @@ button { font-family: inherit; cursor: pointer; color: inherit; background: none
   animation: gradShift 6s ease-in-out infinite alternate;
 }
 .logo-mark svg { width: 22px; height: 22px; }
+.logo-mark img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  border-radius: 6px;
+  display: block;
+}
 .logo:hover .logo-mark { transform: rotate(-8deg) scale(1.08); box-shadow: 0 10px 30px -4px rgba(34, 211, 238, 0.6); }
 
 .logo-text {
