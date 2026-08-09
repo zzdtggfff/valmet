@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Valmet — конвертер валют</title>
+  <meta name="description" content="Красивый и быстрый конвертер валют. Актуальные курсы 30+ валют мира: доллар, евро, рубль, гривна и другие." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2322d3ee'/%3E%3Cstop offset='1' stop-color='%23818cf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='800' fill='white' text-anchor='middle'%3EV%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Анимированный фон -->
+  <div class="bg" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Шапка -->
+  <header class="site-header fade-up" style="--d:.05s">
+    <a class="logo" href="#" aria-label="Valmet — на главную">
+      <span class="logo-mark">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 6 L12 18 L20 6" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span class="logo-text">Valmet</span>
+    </a>
+    <div class="header-status">
+      <span class="live-dot" aria-hidden="true"></span>
+      <span class="header-status-text">Курсы обновляются ежедневно</span>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Герой -->
+    <section class="hero fade-up" style="--d:.15s">
+      <h1 class="hero-title">Конвертер <span class="grad">валют</span></h1>
+      <p class="hero-sub">Мгновенный пересчёт сумм с учётом копеек и центов — более 30 валют мира по актуальным курсам.</p>
+    </section>
+
+    <!-- Карточка конвертера -->
+    <section class="converter-card fade-up" style="--d:.3s">
+
+      <div class="converter-grid">
+
+        <!-- Блок: отдаёте -->
+        <div class="block block-from">
+          <div class="block-label">Сумма</div>
+          <div class="amount-row">
+            <input id="amount" class="amount-input" type="text" inputmode="decimal" placeholder="0,00" autocomplete="off" spellcheck="false" aria-label="Сумма" />
+            <span class="amount-symbol" id="fromSymbol">$</span>
+          </div>
+          <div class="selector">
+            <button class="selector-btn" id="fromBtn" type="button" aria-haspopup="listbox" aria-expanded="false">
+              <span class="flag" id="fromFlag">🇺🇸</span>
+              <span class="sel-info">
+                <span class="sel-code" id="fromCode">USD</span>
+                <span class="sel-name" id="fromName">Доллар США</span>
+              </span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <div class="dropdown" id="fromDropdown" role="listbox">
+              <div class="dropdown-search">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+                  <path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <input id="fromSearch" type="text" placeholder="Поиск валюты…" autocomplete="off" />
+              </div>
+              <div class="dropdown-list" id="fromList"></div>
+            </div>
+          </div>
+          <p class="block-hint">Дробная часть через запятую или точку — например <b>8,50</b></p>
+        </div>
+
+        <!-- Кнопка обмена -->
+        <div class="swap-wrap">
+          <button class="swap-btn" id="swapBtn" type="button" aria-label="Поменять валюты местами" title="Поменять местами">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M7 4l-4 4 4 4M3 8h14M17 20l4-4-4-4M21 16H7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Блок: получаете -->
+        <div class="block block-to">
+          <div class="block-label">Результат</div>
+          <div class="result-row">
+            <span class="result-num skeleton" id="result">0,00</span>
+            <span class="amount-symbol" id="toSymbol">€</span>
+            <span class="sr-only" id="resultLive" aria-live="polite"></span>
+          </div>
+          <div class="selector">
+            <button class="selector-btn" id="toBtn" type="button" aria-haspopup="listbox" aria-expanded="false">
+              <span class="flag" id="toFlag">🇪🇺</span>
+              <span class="sel-info">
+                <span class="sel-code" id="toCode">EUR</span>
+                <span class="sel-name" id="toName">Евро</span>
+              </span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <div class="dropdown" id="toDropdown" role="listbox">
+              <div class="dropdown-search">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+                  <path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <input id="toSearch" type="text" placeholder="Поиск валюты…" autocomplete="off" />
+              </div>
+              <div class="dropdown-list" id="toList"></div>
+            </div>
+          </div>
+          <p class="block-hint">Пересчёт с копейками и центами</p>
+        </div>
+
+      </div>
+
+      <!-- Курс -->
+      <div class="rate-line-wrap">
+        <button class="rate-line" id="rateLine" type="button" title="Нажмите, чтобы перевернуть курс">
+          <span id="rateText">1 USD = 0,92 EUR</span>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 4v6h6M20 20v-6h-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M20 10a8 8 0 0 0-14.6-3.4L4 10M4 14a8 8 0 0 0 14.6 3.4L20 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Популярные курсы -->
+      <div class="rates-head">
+        <span>Популярные курсы</span>
+        <span class="rates-head-base" id="ratesHeadBase">к USD</span>
+      </div>
+      <div class="rates-strip" id="ratesStrip"></div>
+
+      <!-- Статус обновления -->
+      <div class="update-info" id="updateInfo">
+        <span class="live-dot small" aria-hidden="true"></span>
+        <span id="updateText">Загружаем курсы…</span>
+      </div>
+
+    </section>
+
+    <!-- Ошибка -->
+    <div class="error-banner" id="errorBanner" hidden>
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+        <path d="M12 7v6M12 16.5v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span>Не удалось получить курсы валют. Проверьте подключение к интернету.</span>
+      <button id="retryBtn" type="button">Повторить</button>
+    </div>
+
+  </main>
+
+  <footer class="site-footer fade-up" style="--d:.5s">
+    <span>© 2026 Valmet · Конвертер валют</span>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
